@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Gunicorn Site</title>
+    <style>
+        body {
+            /* 设置初始浅粉色背景 */
+            background-color: #FFE4E1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            position: relative;
+        }
+        
+        h1 {
+            color: white;
+            text-align: center;
+            padding-top: 15%;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            font-weight: 600;
+        }
+        
+        .nav-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            z-index: 100;
+            display: none; /* 默认隐藏按钮 */
+        }
+        
+        .nav-button:hover {
+            background-color: rgba(255, 255, 255, 0.35);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <h1>欢迎欢迎来到我的网站</h1>
+    <a href="首页.html" class="nav-button">首页</a>
+    <script>
+        // 先隐藏按钮，检测完成后再决定是否显示
+        const navButton = document.querySelector('.nav-button');
+        
+        // 预加载背景图片加载完成后再显示
+        const bgImage = new Image();
+        bgImage.src = 'https://api.hbzmy.com/api?equ=pc';
+        bgImage.onload = function() {
+            // 图片加载完成后设置为背景
+            document.body.style.backgroundImage = `url('${bgImage.src}')`;
+        };
+        
+        // 检测数据库目录下是否存在公告_通知.txt
+        fetch('./数据库/公告_通知.txt')
+           .then(response => {
+                if (response.ok) {
+                    // 存在公告，跳转至公告页面
+                    window.location.href = '/html/公告_通知.html';
+                } else {
+                    // 不存在公告，显示首页按钮
+                    navButton.style.display = 'block';
+                }
+            })
+           .catch(error => {
+                // 请求失败（如文件不存在），显示首页按钮
+                console.log('无新通知，正常显示首页');
+                navButton.style.display = 'block';
+            });
+    </script>
+</body>
+</html>
+
